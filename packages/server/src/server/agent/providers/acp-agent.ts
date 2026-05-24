@@ -535,6 +535,24 @@ export function deriveModelDefinitionsFromACP(
   }));
 }
 
+/**
+ * Synthesize a minimal timeline for a listed ACP session so that downstream
+ * filters (e.g. hasUserPrompt in import-sessions) treat it as importable when
+ * the session has meaningful content.
+ */
+function synthesizeSessionTimeline(session: {
+  title?: string | null;
+  _meta?: unknown;
+}): Array<{ type: "user_message"; text: string }> {
+  const meta = session._meta;
+  const messageCount =
+    meta && typeof meta === "object" && "messageCount" in meta
+      ? (meta as Record<string, unknown>).messageCount
+      : undefined;
+  const hasContent = !!session.title || (typeof messageCount === "number" && messageCount > 0);
+  return hasContent ? [{ type: "user_message" as const, text: session.title ?? "(session)" }] : [];
+}
+
 export class ACPAgentClient implements AgentClient {
   readonly provider: string;
   readonly capabilities: AgentCapabilityFlags;
@@ -738,7 +756,7 @@ export class ACPAgentClient implements AgentClient {
                 title: session.title ?? null,
               },
             },
-            timeline: [],
+            timeline: synthesizeSessionTimeline(session),
           });
         }
         cursor = page.nextCursor ?? null;

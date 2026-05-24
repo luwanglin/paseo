@@ -146,6 +146,23 @@ const OPENCODE_MODES: AgentProviderModeDefinition[] = [
   },
 ];
 
+const OMP_MODES: AgentProviderModeDefinition[] = [
+  {
+    id: "default",
+    label: "Default",
+    description: "Standard ACP headless mode with full tool access",
+    icon: "ShieldAlert",
+    colorTier: "moderate",
+  },
+  {
+    id: "plan",
+    label: "Plan",
+    description: "Read-only planning mode that drafts a plan before code changes",
+    icon: "ShieldCheck",
+    colorTier: "planning",
+  },
+];
+
 const MOCK_LOAD_TEST_MODES: AgentProviderModeDefinition[] = [
   {
     id: "load-test",
@@ -205,6 +222,13 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     description: "Minimal terminal-based coding agent with multi-provider LLM support",
     defaultModeId: null,
     modes: [],
+  },
+  {
+    id: "omp",
+    label: "OMP",
+    description: "Oh-My-Pi coding agent with multi-provider support and extended thinking",
+    defaultModeId: "default",
+    modes: OMP_MODES,
   },
 ];
 

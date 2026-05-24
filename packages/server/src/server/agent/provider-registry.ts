@@ -29,6 +29,7 @@ import { CursorACPAgentClient } from "./providers/cursor-acp-agent.js";
 import { GenericACPAgentClient } from "./providers/generic-acp-agent.js";
 import { OpenCodeAgentClient } from "./providers/opencode-agent.js";
 import { OpenCodeServerManager } from "./providers/opencode/server-manager.js";
+import { OmpACPAgentClient } from "./providers/omp-acp-agent.js";
 import { PiRpcAgentClient } from "./providers/pi/agent.js";
 import { MockLoadTestAgentClient } from "./providers/mock-load-test-agent.js";
 import {
@@ -120,6 +121,11 @@ const PROVIDER_CLIENT_FACTORIES: Record<string, ProviderClientFactory> = {
       env: runtimeSettings?.env,
     }),
   opencode: (logger, runtimeSettings) => new OpenCodeAgentClient(logger, runtimeSettings),
+  omp: (logger, runtimeSettings) =>
+    new OmpACPAgentClient({
+      logger,
+      runtimeSettings,
+    }),
   pi: (logger, runtimeSettings) =>
     new PiRpcAgentClient({
       logger,
