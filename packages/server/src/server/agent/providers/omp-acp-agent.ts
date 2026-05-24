@@ -49,6 +49,9 @@ export class OmpACPAgentClient extends ACPAgentClient {
       defaultCommand: ["omp", "acp"],
       defaultModes: OMP_MODES,
       capabilities: OMP_CAPABILITIES,
+      // omp publishes slash commands asynchronously via available_commands_update
+      waitForInitialCommands: true,
+      initialCommandsWaitTimeoutMs: 2000,
     });
   }
 
